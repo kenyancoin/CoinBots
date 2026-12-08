@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Checkout | CoinBots</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <style>
+    * { box-sizing:border-box; font-family:system-ui,-apple-system,sans-serif; }
+    body { margin:0; min-height:100vh; color:#f8fafc; padding:24px; display:grid; place-items:center; background:radial-gradient(circle at 20% 20%, rgba(52,211,153,0.38), transparent 45%), radial-gradient(circle at 80% 80%, rgba(168,85,247,0.42), transparent 45%), linear-gradient(135deg,#080518,#0d1f3c); }
+    .card { width:100%; max-width:460px; background:rgba(18,16,46,0.88); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.2); border-radius:22px; padding:26px; box-shadow:0 24px 54px rgba(0,0,0,0.55); }
+    h1 { margin:0 0 6px; font-size:25px; background:linear-gradient(90deg,#4ade80,#22d3ee); -webkit-background-clip:text; color:transparent; }
+    label { display:block; font-size:12.5px; color:#b8c4e0; margin:12px 0 5px; font-weight:700; }
+    input, select { width:100%; padding:11px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#070a1a; color:#fff; font-size:14px; }
+    .btn { width:100%; margin-top:18px; border:none; border-radius:12px; padding:13px; font-weight:800; font-size:14px; cursor:pointer; color:#022c22; background:linear-gradient(180deg,#4ade80,#10b981); box-shadow:0 5px 0 #065f46; }
+    .err { color:#fb7185; font-size:13px; margin-top:10px; }
+    .note { color:#94a3b8; font-size:12px; margin-top:14px; line-height:1.5; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>CoinBots Secure M-Pesa / Card</h1>
+  <p style="margin:0 0 12px; color:#cbd5e1; font-size:13.5px;">Powered by Paystack Kenya. Your License Key appears right after payment.</p>
+  <label>Selected Plan</label>
+  <select id="plan">
+    <option value="weekly">Weekly Pass — KES 200 (7 Days)</option>
+    <option value="monthly">Pro Monthly — KES 500 (30 Days)</option>
+    <option value="lifetime">Pro Lifetime — KES 2,500 (One-Time)</option>
+  </select>
+  <label>Your Email (for receipt &amp; key backup)</label>
+  <input id="email" type="email" required placeholder="you@example.com" />
+  <button id="payBtn" class="btn" onclick="startPay()">Continue to M-Pesa / Card Checkout</button>
+  <div id="err" class="err"></div>
+  <div class="note">Software-only license (1 device). Always test the Free Demo Trial APK/EXE before paying.</div>
+</div>
+<script>
+const WORKER_URL = "https://coinbots-api.westkid4life001.workers.dev";
+const qp = new URLSearchParams(location.search).get("plan");
+if (qp && ["weekly","monthly","lifetime"].includes(qp)) document.getElementById("plan").value = qp;
+
+async function startPay() {
+  const email = document.getElementById("email").value.trim();
+  const plan = document.getElementById("plan").value;
+  const err = document.getElementById("err");
+  const btn = document.getElementById("payBtn");
+  err.textContent = "";
+  if (!email.includes("@")) { err.textContent = "Please enter a valid email address."; return; }
+  btn.disabled = true; btn.textContent = "Opening secure Paystack checkout...";
+  try {
+    const r = await fetch(WORKER_URL + "/api/pay/init", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, plan })
+    });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || "Could not start payment.");
+    location.href = j.authorization_url;
+  } catch (e) {
+    err.textContent = e.message;
+    btn.disabled = false; btn.textContent = "Continue to M-Pesa / Card Checkout";
+  }
+}
+</script>
+</body>
+</html>
