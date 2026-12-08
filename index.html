@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoinBots | Local-First Trading Hub (Android, Windows &amp; Mac)</title>
+  <meta name="description" content="CoinBots builds local-first automated trading software for Deriv & Binance. Start with a Free Demo Trial, backtest 500 candles, and upgrade from KES 200/week via M-Pesa." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://coinbots.co.ke/" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <meta property="og:title" content="CoinBots — Local-First Trading Hub (Free Demo Trial)" />
+  <meta property="og:description" content="Bring Your Own API Key. Free Demo Trial, 500-candle backtester, and Kenyan plans from KES 200/week." />
+  <meta property="og:image" content="https://coinbots.co.ke/logo.svg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "CoinBots",
+    "url": "https://coinbots.co.ke",
+    "logo": "https://coinbots.co.ke/logo.svg",
+    "email": "cointechke@gmail.com",
+    "sameAs": ["https://x.com/cointechke", "https://instagram.com/cointech.ke"]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #080518;
+      --card: rgba(20, 16, 46, 0.74);
+      --inner: rgba(10, 8, 28, 0.86);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --muted: #b8c4e0;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.5; padding-bottom: 40px; }
+
+    .bg-slides { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .bg-slide { position: absolute; inset: -12%; opacity: 0; animation: slideFade 21s infinite ease-in-out; }
+    .bg-slide:nth-child(1) {
+      animation-delay: 0s;
+      background: radial-gradient(circle at 15% 20%, rgba(168,85,247,0.48), transparent 45%),
+                  radial-gradient(circle at 85% 22%, rgba(34,211,238,0.42), transparent 45%),
+                  radial-gradient(circle at 50% 85%, rgba(16,185,129,0.38), transparent 48%),
+                  linear-gradient(135deg, #0b0724 0%, #0d1f3c 50%, #062b27 100%);
+    }
+    .bg-slide:nth-child(2) {
+      animation-delay: 7s;
+      background: radial-gradient(circle at 80% 25%, rgba(236,72,153,0.46), transparent 45%),
+                  radial-gradient(circle at 20% 75%, rgba(245,158,11,0.38), transparent 45%),
+                  radial-gradient(circle at 55% 45%, rgba(59,130,246,0.35), transparent 48%),
+                  linear-gradient(145deg, #1b0726 0%, #1b1544 50%, #0a2033 100%);
+    }
+    .bg-slide:nth-child(3) {
+      animation-delay: 14s;
+      background: radial-gradient(circle at 25% 20%, rgba(20,184,166,0.46), transparent 45%),
+                  radial-gradient(circle at 78% 75%, rgba(244,63,94,0.42), transparent 45%),
+                  radial-gradient(circle at 50% 50%, rgba(139,92,246,0.36), transparent 50%),
+                  linear-gradient(125deg, #071b24 0%, #16143d 55%, #280c2c 100%);
+    }
+    @keyframes slideFade {
+      0%   { opacity: 0; transform: scale(1.00); }
+      14%  { opacity: 1; }
+      38%  { opacity: 1; transform: scale(1.07); }
+      52%  { opacity: 0; transform: scale(1.09); }
+      100% { opacity: 0; }
+    }
+    #fxCanvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    .container { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 18px; }
+
+    .nav {
+      position: sticky; top: 12px; z-index: 30;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      background: rgba(16, 12, 42, 0.82); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 18px; padding: 11px 16px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45), 0 0 24px rgba(168,85,247,0.18);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .brand img { width: 42px; height: 42px; border-radius: 11px; }
+    .brand-name {
+      font-size: 21px; font-weight: 900; letter-spacing: 0.4px; display: block; line-height: 1.05;
+      background: linear-gradient(90deg, #34d399, #22d3ee, #f472b6);
+      -webkit-background-clip: text; color: transparent;
+    }
+    .brand-tag { font-size: 10px; color: #fde047; font-weight: 800; letter-spacing: 0.7px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+      text-decoration: none; border: none; border-radius: 12px; padding: 10px 16px;
+      font-weight: 800; font-size: 13px; cursor: pointer; color: #fff;
+      background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
+      box-shadow: 0 5px 0 #1e40af, 0 12px 22px rgba(37,99,235,0.38), inset 0 1px 0 rgba(255,255,255,0.4);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn:hover { filter: brightness(1.1); transform: translateY(-2px); }
+    .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #1e40af; }
+    .btn.green  { background: linear-gradient(180deg, #4ade80 0%, #059669 100%); box-shadow: 0 5px 0 #065f46, 0 12px 24px rgba(16,185,129,0.4), inset 0 1px 0 rgba(255,255,255,0.42); color: #022c22; }
+    .btn.amber  { background: linear-gradient(180deg, #fde047 0%, #f97316 100%); box-shadow: 0 5px 0 #9a3412, 0 12px 24px rgba(249,115,22,0.38), inset 0 1px 0 rgba(255,255,255,0.45); color: #270e02; }
+    .btn.purple { background: linear-gradient(180deg, #e879f9 0%, #7c3aed 100%); box-shadow: 0 5px 0 #5b21b6, 0 12px 24px rgba(168,85,247,0.4), inset 0 1px 0 rgba(255,255,255,0.4); }
+    .btn.pink   { background: linear-gradient(180deg, #fb7185 0%, #db2777 100%); box-shadow: 0 5px 0 #9d174d, 0 12px 24px rgba(219,39,119,0.38), inset 0 1px 0 rgba(255,255,255,0.38); }
+    .btn.teal   { background: linear-gradient(180deg, #2dd4bf 0%, #0284c7 100%); box-shadow: 0 5px 0 #075985, 0 12px 24px rgba(45,212,191,0.35), inset 0 1px 0 rgba(255,255,255,0.4); color: #042f2e; }
+    .btn.glass  { background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08)); box-shadow: 0 5px 0 rgba(15,23,42,0.85), 0 10px 20px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.22); }
+    .btn.sm { padding: 7px 12px; font-size: 12px; border-radius: 9px; }
+
+    /* Hero + Big 3D Growth Graph Beside Big Text */
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; padding: 36px 0 22px; }
+    @media (max-width: 920px) { .hero { grid-template-columns: 1fr; } }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      background: linear-gradient(90deg, rgba(52,211,153,0.22), rgba(56,189,248,0.22), rgba(244,114,182,0.22));
+      color: #fde047; border: 1px solid rgba(253,224,71,0.45); margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(30px, 4.3vw, 48px); line-height: 1.1; margin: 0 0 12px;
+      background: linear-gradient(95deg, #ffffff 0%, #67e8f9 45%, #f472b6 85%, #fde047 100%);
+      -webkit-background-clip: text; color: transparent;
+    }
+    .lead { color: #dbeafe; font-size: 15.5px; margin: 0 0 16px; max-width: 560px; }
+    .kenya-banner {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      background: rgba(16,185,129,0.14); border: 1px solid rgba(52,211,153,0.42);
+      border-radius: 12px; padding: 8px 13px; font-size: 12.5px; color: #a7f3d0; margin-bottom: 18px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+
+    /* 3D Growth Graph Showcase */
+    .stage-3d { perspective: 1200px; }
+    .growth-3d {
+      position: relative;
+      background: linear-gradient(155deg, rgba(28, 22, 72, 0.92), rgba(8, 16, 40, 0.95));
+      border: 1px solid rgba(103, 232, 249, 0.45); border-radius: 24px; padding: 18px;
+      box-shadow: -18px 28px 60px rgba(0,0,0,0.6), 0 0 40px rgba(34,211,238,0.25), inset 0 1px 0 rgba(255,255,255,0.2);
+      transform: rotateY(-8deg) rotateX(4deg);
+      animation: glide3D 6.5s ease-in-out infinite;
+      transition: transform 0.25s ease;
+    }
+    .growth-3d:hover { animation-play-state: paused; transform: rotateY(0deg) rotateX(0deg) scale(1.02); }
+    @keyframes glide3D {
+      0%, 100% { transform: translateY(0px) rotateY(-8deg) rotateX(4deg); }
+      50%      { transform: translateY(-12px) rotateY(4deg) rotateX(-2deg); }
+    }
+    .graph-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; }
+    .badge-neon { padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: 11px; background: linear-gradient(90deg, #4ade80, #22d3ee); color: #022c22; }
+    .graph-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 12px; text-align: center; }
+    .g-pill { background: var(--inner); border: 1px solid rgba(255,255,255,0.12); border-radius: 11px; padding: 8px; }
+    .g-pill small { display: block; font-size: 10.5px; color: var(--muted); }
+    .g-pill b { font-size: 13.5px; }
+
+    section { margin: 36px 0; }
+    .sec-title {
+      font-size: 26px; margin: 0 0 6px;
+      background: linear-gradient(90deg, #fff, #67e8f9, #fde047);
+      -webkit-background-clip: text; color: transparent;
+    }
+    .sec-sub { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+    .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 16px; }
+    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--card); backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.12);
+      position: relative; overflow: hidden;
+    }
+    .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #34d399, #22d3ee, #a855f7, #f472b6); }
+    .card.c-cyan::before   { background: linear-gradient(90deg, #22d3ee, #3b82f6); }
+    .card.c-green::before  { background: linear-gradient(90deg, #4ade80, #10b981); }
+    .card.c-purple::before { background: linear-gradient(90deg, #e879f9, #8b5cf6); }
+    .card.c-amber::before  { background: linear-gradient(90deg, #fde047, #f97316); }
+    .card.c-pink::before   { background: linear-gradient(90deg, #fb7185, #ec4899); }
+
+    .card h3 { margin: 4px 0 8px; font-size: 16.5px; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .card p { color: #dbeafe; font-size: 13.5px; margin: 0 0 10px; }
+    .mini-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .mini-pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); color: #e2e8f0; }
+    .price { font-size: 30px; font-weight: 900; margin: 6px 0; }
+    .step-badge { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; font-size: 13px; font-weight: 900; background: linear-gradient(135deg, #22d3ee, #a855f7); color: #fff; }
+
+    footer {
+      margin-top: 44px; padding: 18px 20px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(22, 16, 54, 0.92), rgba(9, 24, 42, 0.92));
+      border: 1px solid rgba(103,232,249,0.28);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .footer-btns-horizontal { display: flex; flex-direction: row; align-items: center; gap: 10px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+
+    .robo-fab {
+      position: fixed; right: 22px; bottom: 22px; z-index: 99;
+      width: 66px; height: 66px; border-radius: 50%;
+      display: grid; place-items: center; text-decoration: none;
+      background: linear-gradient(145deg, #22d3ee, #7c3aed 60%, #ec4899);
+      box-shadow: 0 6px 0 #3b0764, 0 14px 30px rgba(34,211,238,0.45), 0 0 22px rgba(236,72,153,0.45);
+      border: 2px solid rgba(255,255,255,0.7);
+      animation: roboPulse 3s ease-in-out infinite;
+      transition: transform 0.15s ease;
+    }
+    .robo-fab:hover { transform: translateY(-4px) scale(1.07); }
+    .robo-tip {
+      position: absolute; right: 76px; background: #0f172a; color: #67e8f9;
+      border: 1px solid rgba(103,232,249,0.55); padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    }
+    @keyframes roboPulse {
+      0%, 100% { box-shadow: 0 6px 0 #3b0764, 0 12px 26px rgba(34,211,238,0.45); }
+      50%      { box-shadow: 0 6px 0 #3b0764, 0 14px 36px rgba(236,72,153,0.7); }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-slides">
+  <div class="bg-slide"></div>
+  <div class="bg-slide"></div>
+  <div class="bg-slide"></div>
+</div>
+<canvas id="fxCanvas"></canvas>
+
+<div class="container">
+  <nav class="nav">
+    <a class="brand" href="index.html" target="_blank" rel="noopener noreferrer">
+      <img src="logo.svg" alt="CoinBots Logo" />
+      <div>
+        <span class="brand-name">CoinBots</span>
+        <span class="brand-tag">LOCAL-FIRST TRADING SOFTWARE</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a class="btn glass sm" href="#downloads" target="_blank" rel="noopener noreferrer">Downloads</a>
+      <a class="btn glass sm" href="#pricing" target="_blank" rel="noopener noreferrer">Pricing</a>
+      <a class="btn teal sm" href="articles.html" target="_blank" rel="noopener noreferrer">Trading Articles</a>
+      <a class="btn purple sm" href="discover.html" target="_blank" rel="noopener noreferrer">Discover Other Sites</a>
+      <a class="btn green sm" href="feedback.html" target="_blank" rel="noopener noreferrer">Send Feedback</a>
+      <button class="btn amber sm" id="fxToggle" onclick="toggleFx()">FX: ON</button>
+    </div>
+  </nav>
+
+  <!-- HERO WITH 3D GROWTH GRAPH BESIDE BIG TEXT -->
+  <header class="hero">
+    <div>
+      <span class="pill">FREE DEMO TRIAL • ANDROID, WINDOWS &amp; MAC • FROM KES 200/WK</span>
+      <h1>Smart Local Trading Bots Built for Real Control.</h1>
+      <p class="lead">
+        Automate <b>Deriv</b>, <b>Binance</b>, &amp; <b>MT5 (Windows)</b> directly from your own device.
+        Backtest 500 candles first, fit Stop-Loss to market volatility, and keep 100% custody of your money.
+      </p>
+      <div class="kenya-banner">
+        <span><b>Built for the Kenyan Trading Community (Open Demo Beta)</b> — Test free on Demo first and share your honest review!</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn green" href="#downloads" target="_blank" rel="noopener noreferrer">Download Apps (Free Trial)</a>
+        <a class="btn teal" href="articles.html" target="_blank" rel="noopener noreferrer">Read Trading Articles</a>
+        <a class="btn purple" href="discover.html" target="_blank" rel="noopener noreferrer">Discover CoinTech Sites</a>
+      </div>
+    </div>
+
+    <!-- Cool 3D Growth Graph Visual -->
+    <div class="stage-3d">
+      <div class="growth-3d">
+        <div class="graph-top">
+          <span><b>Backtest Growth &amp; ATR Curve (Demo Simulation)</b></span>
+          <span class="badge-neon">2:1 R:R MATH</span>
+        </div>
+        <svg viewBox="0 0 420 215" width="100%" style="background:linear-gradient(180deg,#080d22,#06131c); border-radius:14px; border:1px solid rgba(255,255,255,0.12);">
+          <defs>
+            <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#34d399" stop-opacity="0.45"/>
+              <stop offset="60%" stop-color="#22d3ee" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.02"/>
+            </linearGradient>
+            <linearGradient id="curveStroke" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#f472b6"/>
+              <stop offset="45%" stop-color="#22d3ee"/>
+              <stop offset="100%" stop-color="#4ade80"/>
+            </linearGradient>
+          </defs>
+          <!-- Grid -->
+          <g stroke="rgba(255,255,255,0.07)" stroke-width="1">
+            <line x1="16" y1="45" x2="404" y2="45"/>
+            <line x1="16" y1="90" x2="404" y2="90"/>
+            <line x1="16" y1="135" x2="404" y2="135"/>
+            <line x1="16" y1="180" x2="404" y2="180"/>
+          </g>
+          <!-- 3D Rising Volume/Bar Pillars -->
+          <g opacity="0.35">
+            <rect x="36" y="150" width="16" height="30" rx="3" fill="#a855f7"/>
+            <rect x="78" y="138" width="16" height="42" rx="3" fill="#ec4899"/>
+            <rect x="120" y="144" width="16" height="36" rx="3" fill="#38bdf8"/>
+            <rect x="162" y="118" width="16" height="62" rx="3" fill="#22d3ee"/>
+            <rect x="204" y="102" width="16" height="78" rx="3" fill="#2dd4bf"/>
+            <rect x="246" y="110" width="16" height="70" rx="3" fill="#34d399"/>
+            <rect x="288" y="78" width="16" height="102" rx="3" fill="#4ade80"/>
+            <rect x="330" y="56" width="16" height="124" rx="3" fill="#fde047"/>
+            <rect x="372" y="34" width="16" height="146" rx="3" fill="#4ade80"/>
+          </g>
+          <!-- Glowing Growth Area & Curve (with realistic dips) -->
+          <path d="M22 172 L66 158 L108 164 L152 132 L194 140 L238 104 L280 112 L326 68 L364 52 L396 28 L396 185 L22 185 Z" fill="url(#areaFill)"/>
+          <path d="M22 172 L66 158 L108 164 L152 132 L194 140 L238 104 L280 112 L326 68 L364 52 L396 28"
+                fill="none" stroke="url(#curveStroke)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Glowing Nodes -->
+          <circle cx="152" cy="132" r="5" fill="#22d3ee" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="238" cy="104" r="5" fill="#34d399" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="326" cy="68" r="5.5" fill="#fde047" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="396" cy="28" r="6.5" fill="#4ade80" stroke="#fff" stroke-width="2"/>
+          <text x="24" y="24" fill="#cbd5e1" font-size="10.5" font-family="monospace">M1+M5 Trend Filter • Realistic Pullbacks &amp; Compounding</text>
+        </svg>
+        <div class="graph-stats">
+          <div class="g-pill"><small>Sizing Rule</small><b style="color:#4ade80;">No Martingale</b></div>
+          <div class="g-pill"><small>Volatility Fit</small><b style="color:#22d3ee;">2.2x ATR SL</b></div>
+          <div class="g-pill"><small>Test First</small><b style="color:#fde047;">500 Candles</b></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT PRODUCTS -->
+  <section id="products">
+    <h2 class="sec-title">Why Traders Choose CoinBots</h2>
+    <p class="sec-sub">Honest software tools built for real discipline across phones and laptops.</p>
+    <div class="grid3">
+      <div class="card c-cyan">
+        <h3>100% Local API Keys</h3>
+        <p>Your Deriv &amp; Binance keys stay strictly on your own phone or PC. Use trade-only permissions so no one touches withdrawals.</p>
+        <div class="mini-pills"><span class="mini-pill">Zero Custody</span><span class="mini-pill">On-Device Only</span></div>
+      </div>
+      <div class="card c-green">
+        <h3>500-Candle Backtester</h3>
+        <p>Run instant backtests before trading. Spot choppy markets fast and auto-fit SL/TP directly to 1m ATR volatility.</p>
+        <div class="mini-pills"><span class="mini-pill">M1 + M5 Filter</span><span class="mini-pill">Auto-Fit ATR</span></div>
+      </div>
+      <div class="card c-purple">
+        <h3>Cross-Platform Ready</h3>
+        <p>Android APKs for mobile traders, plus Windows (.exe) and MacBook (Deriv + Binance) desktop support.</p>
+        <div class="mini-pills"><span class="mini-pill">Android APK</span><span class="mini-pill">Windows &amp; Mac</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOADS & COMPATIBILITY -->
+  <section id="downloads">
+    <h2 class="sec-title">Apps &amp; Device Compatibility (Free Trial Included)</h2>
+    <p class="sec-sub">Start with the Free Demo Trial on any device before paying for a Live license key.</p>
+    <div class="grid4">
+      <div class="card c-green">
+        <h3>APK 1: Multi-Hub Pro</h3>
+        <p>Full Android edition for Deriv &amp; Binance with live 1m chart, 500-bar backtester, and background service.</p>
+        <div class="mini-pills"><span class="mini-pill">Android 8+</span><span class="mini-pill">Deriv + Binance</span></div>
+        <a class="btn green sm" href="downloads/coinbots-multihub-v1.apk" target="_blank" rel="noopener noreferrer">Download APK 1 (.apk)</a>
+      </div>
+      <div class="card c-purple">
+        <h3>APK 2: Companion Lite</h3>
+        <p>Lightweight Android build for low-RAM phones—fast M1+M5 scanning, Demo practice, and alerts.</p>
+        <div class="mini-pills"><span class="mini-pill">Android 8+</span><span class="mini-pill">Low RAM</span></div>
+        <a class="btn purple sm" href="downloads/coinbots-companion-v1.apk" target="_blank" rel="noopener noreferrer">Download APK 2 (.apk)</a>
+      </div>
+      <div class="card c-cyan">
+        <h3>Windows Desktop (.exe)</h3>
+        <p>Full 3-hub desktop suite: Deriv + Binance + MetaTrader 5 (with Python MT5 bridge &amp; ATR Gold/Forex lots).</p>
+        <div class="mini-pills"><span class="mini-pill">Win 10/11</span><span class="mini-pill">Includes MT5</span></div>
+        <a class="btn teal sm" href="downloads/CoinBots-Windows-Setup.exe" target="_blank" rel="noopener noreferrer">Windows Setup (.exe)</a>
+      </div>
+      <div class="card c-amber">
+        <h3>MacBook Edition (.dmg)</h3>
+        <p>Runs Deriv + Binance natively on macOS (Java 21). Note: MT5 Python API is Windows-only per MetaQuotes.</p>
+        <div class="mini-pills"><span class="mini-pill">macOS</span><span class="mini-pill">Deriv + Binance</span></div>
+        <a class="btn amber sm" href="downloads/CoinBots-MacOS.dmg" target="_blank" rel="noopener noreferrer">MacBook Build (.dmg)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAINS & RISKS -->
+  <section id="gains-risks">
+    <h2 class="sec-title">Honest Gains &amp; Risks</h2>
+    <p class="sec-sub">Real financial math—no fake promises or hidden traps.</p>
+    <div class="grid2">
+      <div class="card c-green">
+        <h3>What You Gain</h3>
+        <p>Emotion-free execution, 2:1 Reward-to-Risk geometry, 500-candle filtering, and automatic daily loss stops.</p>
+      </div>
+      <div class="card c-pink">
+        <h3>Risks to Respect</h3>
+        <p>No bot guarantees profits—losing streaks and slippage happen. Verify on Demo first and never trade money you can't afford to lose.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTRUCTIONS -->
+  <section id="instructions">
+    <h2 class="sec-title">4-Step Quick Start</h2>
+    <div class="grid4">
+      <div class="card c-cyan"><h3><span class="step-badge">1</span> Install App</h3><p>Pick your Android APK, Windows .exe, or Mac build and launch Free Demo Trial mode.</p></div>
+      <div class="card c-green"><h3><span class="step-badge">2</span> Add Trade Key</h3><p>Paste your own Deriv or Binance Demo API key with Read + Trade permissions only.</p></div>
+      <div class="card c-amber"><h3><span class="step-badge">3</span> Backtest First</h3><p>Click Auto-Fit SL/TP and Backtest 500 Candles—skip symbols scoring under 1.3 PF.</p></div>
+      <div class="card c-purple"><h3><span class="step-badge">4</span> Upgrade Safely</h3><p>Once verified on Demo, choose a KES 200/wk, KES 500/mo, or Lifetime plan below.</p></div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <h2 class="sec-title">Free Trial &amp; Kenyan-Friendly Plans</h2>
+    <p class="sec-sub">Pay securely via <b>Paystack Kenya (M-Pesa &amp; Cards)</b> or <b>Global Checkout</b>.</p>
+    <div class="grid4">
+      <div class="card c-cyan">
+        <h3>Free Demo Trial</h3>
+        <div class="price" style="color:#67e8f9;">KES 0</div>
+        <p>Test Demo &amp; Testnet, live candlestick chart, and 500-candle backtester free.</p>
+        <a class="btn teal sm" href="#downloads" target="_blank" rel="noopener noreferrer">Get Free Trial</a>
+      </div>
+      <div class="card c-pink">
+        <h3>Weekly Pass</h3>
+        <div class="price" style="color:#f472b6;">KES 200 <span style="font-size:13px; color:var(--muted);">/ week</span></div>
+        <p>Affordable 7-day Live license for 1 device—ideal for testing small sessions.</p>
+        <div class="cta-row">
+          <a class="btn pink sm" href="https://paystack.shop/pay/coinbots-weekly" target="_blank" rel="noopener noreferrer">M-Pesa KES 200</a>
+          <a class="btn glass sm" href="https://coinbots.gumroad.com/" target="_blank" rel="noopener noreferrer">Global $2</a>
+        </div>
+      </div>
+      <div class="card c-green">
+        <h3>Pro Monthly</h3>
+        <div class="price" style="color:#4ade80;">KES 500 <span style="font-size:13px; color:var(--muted);">/ month</span></div>
+        <p>Full 30-day Live access on 1 device (~KES 17/day) plus strategy updates.</p>
+        <div class="cta-row">
+          <a class="btn green sm" href="https://paystack.shop/pay/coinbots-monthly" target="_blank" rel="noopener noreferrer">M-Pesa KES 500</a>
+          <a class="btn glass sm" href="https://coinbots.gumroad.com/" target="_blank" rel="noopener noreferrer">Global $4</a>
+        </div>
+      </div>
+      <div class="card c-amber">
+        <h3>Pro Lifetime</h3>
+        <div class="price" style="color:#fde047;">KES 2,500 <span style="font-size:13px; color:var(--muted);">once</span></div>
+        <p>One-time 1-device Live license with all future updates included.</p>
+        <div class="cta-row">
+          <a class="btn amber sm" href="https://paystack.shop/pay/coinbots-lifetime" target="_blank" rel="noopener noreferrer">M-Pesa KES 2,500</a>
+          <a class="btn glass sm" href="https://coinbots.gumroad.com/" target="_blank" rel="noopener noreferrer">Global $19</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POLICY & ARTICLES -->
+  <section id="policy">
+    <h2 class="sec-title">Policies &amp; Learning Hub</h2>
+    <div class="grid3">
+      <div class="card c-cyan">
+        <h3>Software-Only Policy</h3>
+        <p>CoinBots provides local automation tools only—never financial advice or fund custody. Capital stays with your broker.</p>
+      </div>
+      <div class="card c-purple">
+        <h3>Privacy &amp; Refunds</h3>
+        <p>API keys stay strictly on your device. Because a Free Demo Trial is included, activated license keys are final.</p>
+      </div>
+      <div class="card c-amber">
+        <h3>Guides &amp; Other Projects</h3>
+        <p>Read our in-depth trading math articles or explore CoinTech &amp; BomaRent on GitHub.</p>
+        <div class="cta-row" style="margin-bottom:0;">
+          <a class="btn teal sm" href="articles.html" target="_blank" rel="noopener noreferrer">Full Articles</a>
+          <a class="btn purple sm" href="discover.html" target="_blank" rel="noopener noreferrer">Discover Sites</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORIZONTAL FOOTER -->
+  <footer id="contact">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <img src="logo.svg" alt="CoinBots" width="36" height="36" style="border-radius:9px;" />
+      <div>
+        <b style="font-size:15px;">CoinBots</b>
+        <div style="font-size:11.5px; color:var(--muted);">Support: cointechke@gmail.com • Feedback: enockbogonko43@gmail.com</div>
+      </div>
+    </div>
+    <div class="footer-btns-horizontal">
+      <a class="btn green sm" href="feedback.html" target="_blank" rel="noopener noreferrer">Send Feedback</a>
+      <a class="btn glass sm" href="https://mail.google.com/mail/?view=cm&to=cointechke@gmail.com&su=CoinBots%20Support" target="_blank" rel="noopener noreferrer">Support Email</a>
+      <a class="btn sm" href="https://x.com/cointechke" target="_blank" rel="noopener noreferrer">X (@cointechke)</a>
+      <a class="btn pink sm" href="https://instagram.com/cointech.ke" target="_blank" rel="noopener noreferrer">Instagram (@cointech.ke)</a>
+      <a class="btn teal sm" href="articles.html" target="_blank" rel="noopener noreferrer">Trading Articles</a>
+      <a class="btn purple sm" href="discover.html" target="_blank" rel="noopener noreferrer">Discover Sites</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ROUND ROBOTIC FEEDBACK BUTTON (BOTTOM RIGHT -> OPENS WORKING FEEDBACK PAGE) -->
+<a class="robo-fab" href="feedback.html" target="_blank" rel="noopener noreferrer" aria-label="Open Feedback Form">
+  <span class="robo-tip">Feedback</span>
+  <svg viewBox="0 0 64 64" width="38" height="38">
+    <line x1="32" y1="6" x2="32" y2="15" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="32" cy="6" r="3.5" fill="#fde047"/>
+    <rect x="13" y="15" width="38" height="32" rx="12" fill="#0f172a" stroke="#fff" stroke-width="2.5"/>
+    <rect x="19" y="23" width="26" height="11" rx="5.5" fill="#1e293b"/>
+    <circle cx="26" cy="28.5" r="3" fill="#34d399"/>
+    <circle cx="38" cy="28.5" r="3" fill="#22d3ee"/>
+    <path d="M25 40 Q32 45 39 40" fill="none" stroke="#f472b6" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+</a>
+
+<script>
+let fxOn = true;
+(function initFx() {
+  const cv = document.getElementById('fxCanvas');
+  const ctx = cv.getContext('2d');
+  const toks = [{t:'$',c:'#4ade80'},{t:'€',c:'#22d3ee'},{t:'₿',c:'#fde047'},{t:'Ξ',c:'#e879f9'},{t:'KES',c:'#fb7185'}];
+  let W=0,H=0;
+  function resize(){ W=cv.width=window.innerWidth; H=cv.height=window.innerHeight; }
+  window.addEventListener('resize', resize); resize();
+  const items = Array.from({length:30}, (_,i)=>({
+    x:Math.random()*Math.max(800,W), y:i*(H/30), vy:0.45+Math.random()*0.8,
+    phase:Math.random()*6.28, size:14+Math.random()*14, a:0.12+Math.random()*0.14,
+    tok:toks[Math.floor(Math.random()*toks.length)]
+  }));
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    if(fxOn){
+      for(const p of items){
+        p.y+=p.vy; p.phase+=0.01; p.x+=Math.sin(p.phase)*0.45;
+        if(p.y>H+40){ p.y=-30; p.x=Math.random()*W; }
+        ctx.save(); ctx.globalAlpha=p.a; ctx.strokeStyle=p.tok.c; ctx.fillStyle=p.tok.c;
+        ctx.lineWidth=1.4; ctx.beginPath(); ctx.arc(p.x,p.y,p.size*0.72,0,6.283); ctx.stroke();
+        ctx.font='800 '+Math.round(p.size*0.62)+'px system-ui,sans-serif';
+        ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(p.tok.t,p.x,p.y+1);
+        ctx.restore();
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+function toggleFx(){ fxOn=!fxOn; document.getElementById('fxToggle').textContent = fxOn?'FX: ON':'FX: OFF'; }
+</script>
+</body>
+</html>

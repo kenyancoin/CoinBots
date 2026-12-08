@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>In-Depth Trading Articles &amp; Math Guides | CoinBots</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; color: #f8fafc; padding: 26px; line-height: 1.68;
+      background: radial-gradient(circle at 20% 25%, rgba(236,72,153,0.38), transparent 45%),
+                  radial-gradient(circle at 80% 20%, rgba(56,189,248,0.42), transparent 45%),
+                  radial-gradient(circle at 50% 85%, rgba(245,158,11,0.30), transparent 50%),
+                  linear-gradient(135deg, #0b0722, #101d3b, #072625);
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    h1 { font-size: 36px; margin: 0 0 8px; background: linear-gradient(90deg, #fde047, #f472b6, #22d3ee); -webkit-background-clip: text; color: transparent; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 26px; }
+    article {
+      background: rgba(18, 16, 44, 0.84); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 26px;
+      margin-bottom: 22px; box-shadow: 0 18px 36px rgba(0,0,0,0.42);
+    }
+    .tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; background: rgba(34,211,238,0.2); color: #67e8f9; }
+    article h2 { margin: 0 0 12px; font-size: 22px; color: #fff; }
+    article h3 { margin: 16px 0 6px; font-size: 16px; color: #fde047; }
+    article p, article li { color: #dbeafe; font-size: 14.5px; }
+    .callout {
+      background: rgba(8, 13, 30, 0.85); border-left: 4px solid #34d399;
+      padding: 12px 16px; border-radius: 10px; margin: 14px 0; font-size: 14px; color: #a7f3d0;
+    }
+    .btn {
+      display: inline-flex; text-decoration: none; padding: 9px 15px; border-radius: 10px;
+      font-weight: 800; font-size: 13px; color: #022c22;
+      background: linear-gradient(180deg, #4ade80, #10b981); box-shadow: 0 4px 0 #065f46;
+    }
+    .btn.purple { color: #fff; background: linear-gradient(180deg, #e879f9, #7c3aed); box-shadow: 0 4px 0 #5b21b6; }
+    .btn.cyan { color: #042f2e; background: linear-gradient(180deg, #22d3ee, #0284c7); box-shadow: 0 4px 0 #075985; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <img src="logo.svg" width="38" height="38" alt="CoinBots" />
+      <b>CoinBots Learning Hub</b>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a class="btn" href="index.html" target="_blank" rel="noopener noreferrer">CoinBots Home</a>
+      <a class="btn purple" href="discover.html" target="_blank" rel="noopener noreferrer">Discover Sites</a>
+      <a class="btn cyan" href="feedback.html" target="_blank" rel="noopener noreferrer">Feedback</a>
+    </div>
+  </div>
+
+  <h1>In-Depth Trading Guides &amp; Honest Financial Math</h1>
+  <p style="color:#cbd5e1;">Real numbers, zero hype—written so beginners in Kenya can understand risk, volatility, and backtesting before touching real capital.</p>
+
+  <div class="toc">
+    <a class="btn cyan" href="#art1" target="_blank" rel="noopener noreferrer">1. Small Account ($10) Math</a>
+    <a class="btn" href="#art2" target="_blank" rel="noopener noreferrer">2. ATR Stop-Loss &amp; Take-Profit</a>
+    <a class="btn purple" href="#art3" target="_blank" rel="noopener noreferrer">3. Reading a 500-Candle Backtest</a>
+    <a class="btn" style="background:linear-gradient(180deg,#fde047,#f97316);" href="#art4" target="_blank" rel="noopener noreferrer">4. API Key Security &amp; OS Guide</a>
+  </div>
+
+  <article id="art1">
+    <span class="tag">ARTICLE 1 • SMALL ACCOUNT SURVIVAL</span>
+    <h2>1. The Honest Math of Growing a $10 (KES 1,300) Account Without Blowing Up</h2>
+    <p>Most beginners search for a fast way to "flip $10 to $100 overnight." Unfortunately, that mindset is the #1 reason small accounts hit $0 in their first hour. To grow a small account sustainably, you have to respect <b>losing-streak probability</b> and <b>broker minimum trade sizes</b>.</p>
+    <h3>Why Even Good Strategies Have 4–5 Losses in a Row</h3>
+    <p>Imagine a strategy with a solid <b>45% win rate</b> and a <b>2:1 Reward-to-Risk ratio</b> (you risk $1 to win $2). Over 100 trades, that strategy is mathematically profitable. Yet in any stretch of 30–50 trades, hitting <b>4 consecutive losses</b> has a roughly 9% probability per sequence—it will happen regularly. If you risk $5 per trade on a $10 account, just <b>two</b> normal losses wipe you out completely before the winning trades arrive.</p>
+    <h3>Platform Minimums Matter More Than People Think</h3>
+    <ul>
+      <li><b>MetaTrader 5 Gold (XAUUSD):</b> Minimum lot size is <code>0.01</code>. With a normal $6.50 stop-loss distance, 0.01 lot risks ~$6.50 (65% of a $10 account on one trade!). Gold requires a larger starting balance (~$130–$300+) for safe 2%–5% risk sizing.</li>
+      <li><b>Binance USD-M Futures:</b> Pairs like BTCUSDT require at least <code>$100</code> notional position value. On $10 capital, that forces high leverage.</li>
+      <li><b>Deriv Multipliers:</b> Minimum stake is <code>$1.00</code> and minimum SL is <code>$0.50</code>, giving small accounts room for 10–20 trades if you stay disciplined.</li>
+    </ul>
+    <div class="callout"><b>Golden Rule:</b> Never use Martingale doubling ($1 → $2 → $4 → $8). On a $10 account, 4 losses require $15 and wipe the account out. Use small fixed stakes or % of balance, and stop automatically at your Session Max Loss.</div>
+  </article>
+
+  <article id="art2">
+    <span class="tag" style="background:rgba(74,222,128,0.2); color:#4ade80;">ARTICLE 2 • VOLATILITY &amp; ATR</span>
+    <h2>2. Why Fixed Stop-Losses Fail—and How ATR Calibration Fixes Trade Timing</h2>
+    <p>One of the most common mistakes in automated trading is setting a random Stop-Loss or Multiplier without checking how much the asset actually moves per minute. Different markets breathe at completely different speeds.</p>
+    <h3>A Real Numerical Example</h3>
+    <p>Suppose Volatility 75 Index (<code>R_75</code>) has a 1-minute Average True Range (<b>ATR</b>) of <b>0.13%</b> per candle, while you pick a <b>50x</b> multiplier with <code>SL 0.5 / TP 1.0</code>. That forces price to move <b>1.0%</b> against you for SL (~7.7× ATR) and <b>2.0%</b> in your favor for TP (~15.4× ATR). On a 1-minute pullback strategy, waiting 15× ATR means trades sit open for 1 to 3 hours—long after the short-term M1+M5 trend has faded!</p>
+    <h3>How CoinBots Auto-Fit SL/TP to ATR Works</h3>
+    <p>Instead of guessing, <b>Auto-Fit SL/TP to ATR</b> measures the live 14-bar ATR as a percentage of current price and targets roughly <b>2.2× ATR for Stop-Loss</b> and <b>4.4× ATR for Take-Profit</b> (preserving a clean <b>2:1 Reward-to-Risk</b>). That keeps trades resolving in roughly 10–25 bars instead of getting stuck for hours—while still giving normal 1-minute candle wicks room to breathe.</p>
+  </article>
+
+  <article id="art3">
+    <span class="tag" style="background:rgba(232,121,249,0.2); color:#e879f9;">ARTICLE 3 • BACKTESTING DISCIPLINE</span>
+    <h2>3. How to Read a 500-Candle Backtest Before Turning On Live Trading</h2>
+    <p>A backtest is not a crystal ball, and it never guarantees future results—but it is the best radar you have to spot whether a market is currently trending cleanly or chopping sideways. Here are the 4 numbers you should inspect every time you click <b>Backtest 500 Candles</b>:</p>
+    <ul>
+      <li><b>Sample Size (Trades):</b> Ignore <code>100% Win Rate</code> if it only took <b>1 or 2 trades</b>. Look for at least <b>10–20+ trades</b> in the sample before trusting the readout.</li>
+      <li><b>Profit Factor (PF):</b> Total gross wins divided by total gross losses. Anything below <code>1.0</code> is losing money; <code>1.05</code> is too thin after live slippage. Look for <b>PF ≥ 1.35+</b> before testing a session.</li>
+      <li><b>Exits Breakdown (TP / SL / Open-at-End):</b> If most trades show <i>Open-at-End</i>, your TP is too wide for the chosen multiplier/leverage.</li>
+      <li><b>Max Drawdown:</b> Make sure the historical worst dip fits comfortably inside your account balance and Session Max Loss limit.</li>
+    </ul>
+  </article>
+
+  <article id="art4">
+    <span class="tag" style="background:rgba(253,224,71,0.2); color:#fde047;">ARTICLE 4 • SECURITY &amp; PLATFORMS</span>
+    <h2>4. Trade-Only API Keys &amp; Choosing Between Android, Windows, and MacBook</h2>
+    <p>With CoinBots, you never deposit money into our website. Your money stays inside your own <b>Deriv</b>, <b>Binance</b>, or <b>MT5 broker</b> account, and the software runs locally on your own device.</p>
+    <h3>API Key Safety Checklist</h3>
+    <ul>
+      <li>Always start on <b>Demo / Testnet</b> accounts until you have watched full trade entries, SL/TP triggers, and closes work smoothly.</li>
+      <li>In Binance or Deriv API settings, enable <b>Read &amp; Trade</b> permissions only—<b>never check Withdrawals</b>.</li>
+      <li>Store backup copies of keys safely and never share screenshots showing your Secret Key or PAT token.</li>
+    </ul>
+    <h3>Which CoinBots Edition Fits Your Device?</h3>
+    <p><b>Android APKs</b> run Deriv &amp; Binance directly on Android 8+ phones. <b>Windows (.exe)</b> gives you the full 3-hub desktop workstation (Deriv + Binance + MetaTrader 5). <b>MacBook (.dmg / Java 21)</b> supports Deriv &amp; Binance natively (MT5's Python bridge library is Windows-only per MetaQuotes).</p>
+  </article>
+</div>
+</body>
+</html>

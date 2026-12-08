@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091324"/>
+      <stop offset="100%" stop-color="#051e1a"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="54" fill="url(#bgGrad)"/>
+  <!-- Outer Hex/Bot Shield -->
+  <path d="M128 24 L216 62 V134 C216 184 176 220 128 234 C80 220 40 184 40 134 V62 Z"
+        fill="rgba(16,185,129,0.07)" stroke="url(#emeraldGrad)" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Bot Antenna & Visor Bar -->
+  <line x1="128" y1="24" x2="128" y2="48" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+  <rect x="70" y="56" width="116" height="32" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="4"/>
+  <circle cx="102" cy="72" r="7" fill="#34d399"/>
+  <circle cx="154" cy="72" r="7" fill="#34d399"/>
+  <!-- Rising Candlesticks -->
+  <line x1="88" y1="184" x2="88" y2="126" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>
+  <rect x="78" y="142" width="20" height="28" rx="4" fill="url(#emeraldGrad)"/>
+  <line x1="128" y1="184" x2="128" y2="112" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+  <rect x="118" y="128" width="20" height="38" rx="4" fill="#38bdf8"/>
+  <line x1="168" y1="184" x2="168" y2="98" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+  <rect x="158" y="112" width="20" height="48" rx="4" fill="url(#goldGrad)"/>
+</svg>

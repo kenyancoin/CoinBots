@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Send Feedback | CoinBots</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; color: #f8fafc; padding: 26px; display: grid; place-items: center;
+      background: radial-gradient(circle at 18% 20%, rgba(34,211,238,0.42), transparent 45%),
+                  radial-gradient(circle at 82% 25%, rgba(236,72,153,0.42), transparent 45%),
+                  linear-gradient(135deg, #09061d, #0f1b3d, #062823);
+    }
+    .card {
+      width: 100%; max-width: 560px; background: rgba(18, 16, 46, 0.86); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 22px; padding: 26px;
+      box-shadow: 0 24px 54px rgba(0,0,0,0.55);
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; background: linear-gradient(90deg,#4ade80,#22d3ee,#f472b6); -webkit-background-clip: text; color: transparent; }
+    label { display: block; font-size: 12.5px; color: #b8c4e0; margin: 12px 0 5px; font-weight: 700; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(7, 10, 26, 0.9); color: #fff; font-size: 14px; outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: #22d3ee; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+      border: none; border-radius: 11px; padding: 11px 16px; font-weight: 800; font-size: 13px; cursor: pointer;
+      color: #022c22; background: linear-gradient(180deg,#4ade80,#10b981); box-shadow: 0 4px 0 #065f46;
+    }
+    .btn.blue { color: #fff; background: linear-gradient(180deg,#38bdf8,#2563eb); box-shadow: 0 4px 0 #1e40af; }
+    .btn.purple { color: #fff; background: linear-gradient(180deg,#e879f9,#7c3aed); box-shadow: 0 4px 0 #5b21b6; }
+    .note { font-size: 12px; color: #94a3b8; margin-top: 12px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>CoinBots User Feedback</h1>
+  <p style="margin:0 0 12px; color:#cbd5e1; font-size:14px;">All feedback goes directly to <b>enockbogonko43@gmail.com</b>.</p>
+
+  <!-- Live FormSubmit Delivery (Works automatically once hosted on HTTPS) -->
+  <form action="https://formsubmit.co/enockbogonko43@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="New CoinBots Website Feedback!" />
+    <input type="hidden" name="_captcha" value="false" />
+    <label>Your Name (Optional)</label>
+    <input type="text" name="name" placeholder="e.g. Brian from Nairobi" />
+
+    <label>Your Email (So we can reply)</label>
+    <input type="email" name="email" required placeholder="you@example.com" />
+
+    <label>Device / Platform</label>
+    <select name="platform">
+      <option value="Android APK">Android APK</option>
+      <option value="Windows .exe">Windows (.exe)</option>
+      <option value="MacBook">MacBook</option>
+      <option value="Website / Pricing">Website / Pricing</option>
+    </select>
+
+    <label>Your Feedback, Bug Report, or Question</label>
+    <textarea id="fbMsg" name="message" rows="4" required placeholder="Share your honest Demo experience or suggestion..."></textarea>
+
+    <div class="btns">
+      <button class="btn" type="submit">Send Feedback Now</button>
+      <a class="btn blue" href="#" onclick="openGmail(); return false;">Send via Gmail Web</a>
+      <button class="btn purple" type="button" onclick="copyEmail()">Copy Email</button>
+    </div>
+  </form>
+
+  <div id="copyStatus" class="note" style="color:#4ade80;"></div>
+  <div class="note">
+    Tip: If you are testing locally on your PC (<code>file://</code>), click <b>Send via Gmail Web</b>. Once uploaded online, <b>Send Feedback Now</b> delivers straight to <b>enockbogonko43@gmail.com</b>.
+  </div>
+</div>
+
+<script>
+function openGmail() {
+  const txt = encodeURIComponent(document.getElementById('fbMsg').value || 'Hi CoinBots team, here is my feedback:');
+  window.open('https://mail.google.com/mail/?view=cm&to=enockbogonko43@gmail.com&su=CoinBots%20Feedback&body=' + txt, '_blank', 'noopener,noreferrer');
+}
+function copyEmail() {
+  navigator.clipboard?.writeText('enockbogonko43@gmail.com');
+  document.getElementById('copyStatus').textContent = 'Copied enockbogonko43@gmail.com!';
+}
+</script>
+</body>
+</html>
