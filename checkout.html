@@ -20,42 +20,51 @@
 <body>
 <div class="card">
   <h1>CoinBots Secure M-Pesa / Card</h1>
-  <p style="margin:0 0 12px; color:#cbd5e1; font-size:13.5px;">Powered by Paystack Kenya. Your License Key appears right after payment.</p>
+  <p id="sub" style="margin:0 0 12px; color:#cbd5e1; font-size:13.5px;">Powered by Paystack Kenya. Your License Key appears right after payment.</p>
   <label>Selected Plan</label>
   <select id="plan">
-    <option value="weekly">Weekly Pass — KES 200 (7 Days)</option>
-    <option value="monthly">Pro Monthly — KES 500 (30 Days)</option>
-    <option value="lifetime">Pro Lifetime — KES 2,500 (One-Time)</option>
+    <option value="weekly">Weekly Pass — KES 200 (~$2 • 7 Days)</option>
+    <option value="monthly">Pro Monthly — KES 500 (~$4 • 30 Days)</option>
+    <option value="lifetime">Pro Lifetime — KES 2,500 (~$19 • One-Time)</option>
   </select>
   <label>Your Email (for receipt &amp; key backup)</label>
   <input id="email" type="email" required placeholder="you@example.com" />
-  <button id="payBtn" class="btn" onclick="startPay()">Continue to M-Pesa / Card Checkout</button>
+  <button id="payBtn" class="btn" onclick="startPay()">Continue to M-Pesa / Global Card Checkout</button>
   <div id="err" class="err"></div>
-  <div class="note">Software-only license (1 device). Always test the Free Demo Trial APK/EXE before paying.</div>
+  <div class="note">International Visa/Mastercard/Apple Pay accepted (billed in KES—your bank converts automatically). Always test the Free Demo Trial first.</div>
 </div>
 <script>
 const WORKER_URL = "https://coinbots-api.westkid4life001.workers.dev";
-const qp = new URLSearchParams(location.search).get("plan");
+const params = new URLSearchParams(location.search);
+const qp = params.get("plan");
 if (qp && ["weekly","monthly","lifetime"].includes(qp)) document.getElementById("plan").value = qp;
+
+if (params.get("mode") === "global") {
+  document.getElementById("sub").textContent = "Global Visa, Mastercard & Apple Pay accepted (billed in KES equivalent; your bank converts automatically).";
+  document.getElementById("payBtn").textContent = "Continue to Global Card Checkout";
+}
 
 async function startPay() {
   const email = document.getElementById("email").value.trim();
   const plan = document.getElementById("plan").value;
   const err = document.getElementById("err");
   const btn = document.getElementById("payBtn");
+  const defaultBtnText = btn.textContent;
   err.textContent = "";
   if (!email.includes("@")) { err.textContent = "Please enter a valid email address."; return; }
   btn.disabled = true; btn.textContent = "Opening secure Paystack checkout...";
   try {
     const r = await fetch(WORKER_URL + "/api/pay/init", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, plan })
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, plan, currency: "KES" })
     });
     const j = await r.json();
     if (!j.ok) throw new Error(j.error || "Could not start payment.");
     location.href = j.authorization_url;
   } catch (e) {
     err.textContent = e.message;
-    btn.disabled = false; btn.textContent = "Continue to M-Pesa / Card Checkout";
+    btn.disabled = false; btn.textContent = defaultBtnText;
   }
 }
 </script>
